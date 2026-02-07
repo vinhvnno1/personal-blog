@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Cá Nhân</title>
+    <meta name="description" content="Blog cá nhân - Nơi chia sẻ suy nghĩ và câu chuyện">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">✍️ Blog</h1>
+                <nav class="nav">
+                    <button class="btn-icon" id="themeToggle" aria-label="Toggle theme">
+                        <span class="icon-sun">☀️</span>
+                        <span class="icon-moon">🌙</span>
+                    </button>
+                    <button class="btn-icon" id="adminBtn" title="Đăng nhập Admin">
+                        🔐
+                    </button>
+                    <button class="btn-primary" id="newPostBtn" style="display: none;">
+                        <span>+ Viết bài</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Xin chào! 👋</h2>
+                <p class="hero-subtitle">Đây là blog cá nhân của tôi - nơi tôi chia sẻ những suy nghĩ, câu chuyện và
+                    trải nghiệm.</p>
+            </section>
+
+            <!-- Posts Grid -->
+            <section class="posts-section">
+                <div class="posts-header">
+                    <h3 class="section-title">Bài viết</h3>
+                    <span class="post-count" id="postCount">0 bài</span>
+                </div>
+                <div class="posts-grid" id="postsGrid">
+                    <!-- Posts will be rendered here -->
+                </div>
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📝</div>
+                    <h4>Chưa có bài viết nào</h4>
+                    <p>Nhấn "Viết bài" để tạo bài viết đầu tiên!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Post Modal -->
+        <div class="modal-overlay" id="postModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="modalTitle">Viết bài mới</h3>
+                    <button class="btn-icon btn-close" id="closeModal">✕</button>
+                </div>
+                <form class="modal-body" id="postForm">
+                    <div class="form-group">
+                        <label for="postTitle">Tiêu đề</label>
+                        <input type="text" id="postTitle" placeholder="Tiêu đề bài viết..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postContent">Nội dung</label>
+                        <textarea id="postContent" placeholder="Viết nội dung bài viết của bạn..." rows="10"
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="postTags">Tags (phân cách bằng dấu phẩy)</label>
+                        <input type="text" id="postTags" placeholder="tech, life, thoughts...">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Hủy</button>
+                        <button type="submit" class="btn-primary">Đăng bài</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Post Modal -->
+        <div class="modal-overlay" id="viewModal">
+            <div class="modal modal-view">
+                <div class="modal-header">
+                    <button class="btn-icon btn-back" id="backBtn">←</button>
+                    <div class="modal-actions-view" id="adminActions" style="display: none;">
+                        <button class="btn-icon" id="editBtn" title="Chỉnh sửa">✏️</button>
+                        <button class="btn-icon btn-danger" id="deleteBtn" title="Xóa">🗑️</button>
+                    </div>
+                </div>
+                <article class="post-detail" id="postDetail">
+                    <!-- Post content will be rendered here -->
+                </article>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ • <span id="currentYear"></span></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
